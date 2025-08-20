@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local data file
+people.json
+
+# IDE configs
+.idea/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db

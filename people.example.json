@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Mauro Icardi",
+        "role": "Forward",
+        "is_on_leave": false
+    },
+    {
+        "name": "Victor Osimhen",
+        "role": "Forward",
+        "is_on_leave": false
+    },
+    {
+        "name": "Victor Nelsson",
+        "role": "Defender",
+        "is_on_leave": false
+    }
+]
