@@ -3,6 +3,8 @@ from pathlib import Path
 
 people = []
 
+DATA_PATH = Path(__file__).resolve().parent / "people.json"
+
 def load_file():
     if Path("people.json").exists():
         with open("people.json", "r", encoding="utf-8") as f:
@@ -99,23 +101,32 @@ def menu():
 # Program start: load from file
 people = load_file()
 
-while True:
-    menu()
-    choice = get_int("Enter the number of the operation you want: ")
-    if choice == 1:
-        add_person()
-    elif choice == 2:
-        list_people()
-    elif choice == 3:
-        delete_person()
-    elif choice == 4:
-        add_off_day()
-    elif choice == 5:
-        end_off_day()
-    elif choice == 6:
-        check_off_day()
-    elif choice == 7:
-        print("Goodbye!")
-        break
-    else:
-        print("Please select a valid number.\n")
+def run_cli() -> None:
+    # Load existing data at startup
+    global people
+    people = load_file()
+
+    while True:
+        menu()
+        choice = get_int("Enter the number of the operation you want: ")
+        if choice == 1:
+            add_person()
+        elif choice == 2:
+            list_people()
+        elif choice == 3:
+            delete_person()
+        elif choice == 4:
+            add_off_day()
+        elif choice == 5:
+            end_off_day()
+        elif choice == 6:
+            check_off_day()
+        elif choice == 7:
+            print("Goodbye!")
+            break
+        else:
+            print("Please select a valid number.\n")
+
+
+if __name__ == "__main__":
+    run_cli()
